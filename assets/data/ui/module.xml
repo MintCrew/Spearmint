@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<module id="spearmint" priority="1">
+    <resources>
+        <resource path="ui/framework/images" prefix="haxeui-core/styles" />
+    </resources>
+
+    <components>
+        <class package="haxe.ui.core" loadAll="true" />
+        <class package="haxe.ui.components" loadAll="true" />
+        <class package="haxe.ui.containers" loadAll="true" />
+        <class package="haxe.ui.containers.dialogs" loadAll="true" />
+        <class package="haxe.ui.containers.menus" loadAll="true" />
+        <class package="haxe.ui.containers.properties" loadAll="true" />
+        <class package="haxe.ui.containers.windows" loadAll="true" />
+    </components>
+
+    <themes>
+        <spearmint parent="dark">
+            <var name="accent-color" value="#5d7f4a" />
+            <var name="accent-color-darker" value="#7fa869" />
+            <var name="accent-color-lighter" value="#3e4f35" />
+            <var name="accent-gradient-start" value="#476039" />
+            <var name="accent-gradient-end" value="#384431" />
+
+            <var name="selection-background-color" value="#5f685a" />
+            <var name="selection-background-color-hover" value="#4a4f47" />
+
+            <style>
+                .component {
+                    font-name: "assets/fonts/inter.ttf";
+                    font-size: 13px;
+                    animation-duration: 50ms;
+                }
+
+                .progress:indeterminate {
+                    animation-duration: 1s;
+                }
+
+                .button .label, .window-title .label {
+                    word-wrap: false;
+                }
+
+                .button.emphasized, .button.emphasized:hover, .button.emphasized:down {
+                    background: $accent-gradient-start $accent-gradient-end;
+                    border-color: $accent-color;
+                    color: $selection-text-color;
+                }
+
+                .button.emphasized:hover {
+                    background: $accent-color $accent-gradient-start;
+                }
+
+                .window-container {
+                    padding: 0px;
+                    animation-duration: 1ms;
+                }
+
+                .window-content > .scrollview {
+                    border: none;
+                    background-color: none;
+                }
+
+                .window-content > .scrollview > .scrollview-contents {
+                    padding: 0px;
+                }
+
+                .window-content > .scrollview > .vertical-scroll {
+                    width: 12px;
+                    padding-left: 5px;
+                    border: none;
+                    background-color: none;
+                }
+
+                .window.window-active .window-title {
+                    background-color: $solid-background-color;
+                }
+
+                .window.window-active .window-title .label {
+                    color: $dialog-title-color;
+                }
+
+                .color-picker .controls-container .label {
+                    width: 75px;
+                }
+
+                .notification.blue-notification {
+                    background-color: #323e52;
+                    border-color: #415982;
+                }
+            </style>
+        </spearmint>
+    </themes>
+</module>

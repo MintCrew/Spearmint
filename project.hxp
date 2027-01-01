@@ -1,0 +1,140 @@
+import hxp.Haxelib;
+
+import lime.tools.Asset;
+import lime.tools.CLICommand;
+import lime.tools.HXProject;
+import lime.tools.Icon;
+
+import backend.Constants;
+
+/**
+ * The base project class.
+ */
+@:compiler("-cp")
+@:compiler("source")
+class Project extends HXProject
+{
+    public function new():Void
+    {
+        super();
+
+        buildMetadata();
+
+        setupApplication();
+        setupWindow();
+        setupPaths();
+
+        pushIcons();
+        pushLibraries();
+        pushFlags();
+        pushDefines();
+
+        // makes macOS builds actually work with freed memory properly
+        if (target == MAC)
+        {
+            postBuildCallbacks.push(new CLICommand("plutil",
+            [
+                "-replace", "LSEnvironment",
+                "-json", '{"MallocLargeCache": "0"}',
+                '${app.path}/macos/bin/${app.file}.app/Contents/Info.plist'
+            ]));
+        }
+    }
+
+    /**
+     * Builds the application's metadata.
+     */
+    function buildMetadata():Void 
+    {
+        meta.title = Constants.WINDOW_TITLE;
+        meta.version = Constants.ENGINE_VERSION;
+
+        meta.company = "FunkinSpearmint";
+        meta.packageName = "com.mintcrew.funkin";
+    }
+
+    /**
+     * Sets up the application itself.
+     */
+    function setupApplication():Void 
+    {
+        app.main = "backend.Main";
+        app.file = "Funkin";
+        app.path = "export";
+    }
+
+    /**
+     * Sets up the main window's properties.
+     */
+    function setupWindow():Void 
+    {
+        window.width = 1280;
+        window.height = 720;
+
+        window.fps = 60;
+        window.background = 0xFF000000;
+    }
+
+    /**
+     * Sets up the source code and the assets' paths.
+     */
+    function setupPaths():Void 
+    {
+        sources.push("source");
+        sources.push("assets/data/ui");
+
+        includeAssets("assets");
+    }
+
+    /**
+     * Pushes the application's icons to the icon list.
+     */
+    function pushIcons():Void
+    {
+        icons.push(new Icon("art/icons/icon16.png", 16));
+        icons.push(new Icon("art/icons/icon32.png", 32));
+        icons.push(new Icon("art/icons/icon64.png", 64));
+        icons.push(new Icon("art/icons/iconOG.png"));
+
+        if (target == LINUX)
+            assets.push(new Asset("art/icons/icon64.png", "assets/images/icon.png"));
+    }
+
+    /**
+     * Pushes the required libraries by the engine.
+     */
+    function pushLibraries():Void 
+    {
+        haxelibs.push(new Haxelib("flixel"));
+        haxelibs.push(new Haxelib("flixel-animate"));
+
+        haxelibs.push(new Haxelib("haxeui-core"));
+        haxelibs.push(new Haxelib("haxeui-flixel"));
+        
+        haxelibs.push(new Haxelib("hxvlc"));
+        haxelibs.push(new Haxelib("hxp"));
+    }
+
+    /**
+     * Pushes the required flags by the engine.
+     */
+    function pushFlags():Void 
+    {
+        haxeflags.push("-w -WDeprecated");
+    }
+
+    /**
+     * Pushes the required defines by the engine. 
+     */
+    function pushDefines():Void
+    {
+        haxedefs.set("FLX_NO_DEBUG", "");
+        haxedefs.set("FLX_NO_FOCUS_LOST_SCREEN", "");
+
+        defines.set("MACOSX_DEPLOYMENT_TARGET", "12.0");
+        haxedefs.set("HXCPP_GC_GENERATIONAL", "");
+
+        haxedefs.set("HXCPP_STACK_LINE", "");
+        haxedefs.set("HXCPP_CHECK_POINTER", "");
+    }
+}

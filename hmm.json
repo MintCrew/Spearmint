@@ -1,0 +1,18 @@
+{
+    "dependencies":
+    [
+        {"name": "flixel", "type": "git", "url": "https://github.com/FunkinCrew/flixel", "ref": "e1199ee"},
+        {"name": "flixel-animate", "type": "git", "url": "https://github.com/FunkinCrew/flixel-animate", "ref": "f3f211c"},
+        {"name": "format", "type": "haxelib", "version": "3.8.0"},
+
+        {"name": "haxeui-core", "type": "git", "url": "https://github.com/FunkinCrew/haxeui-core", "ref": "998534f"},
+        {"name": "haxeui-flixel", "type": "git", "url": "https://github.com/haxeui/haxeui-flixel", "ref": "100f2c9"},
+
+        {"name": "hxcpp", "type": "git", "url": "https://github.com/FunkinCrew/hxcpp", "ref": "8937d1d"},
+        {"name": "hxp", "type": "haxelib", "version": "1.3.2"},
+        {"name": "hxvlc", "type": "haxelib", "version": "2.4.0"},
+
+        {"name": "lime", "type": "git", "url": "https://github.com/FunkinCrew/lime", "ref": "a8da84c"},
+        {"name": "openfl", "type": "git", "url": "https://github.com/FunkinCrew/openfl", "ref": "c85f5bb"}
+    ]
+}

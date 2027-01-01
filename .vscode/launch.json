@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations":
+    [
+        {
+            "name": "Lime",
+            "request": "launch",
+            "type": "f5anything",
+            "command": "haxelib run lime test cpp"
+        }
+    ]
+}
