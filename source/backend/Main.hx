@@ -25,6 +25,7 @@ import lime.media.AudioManager;
 
 import lime.system.System;
 
+import lime.ui.KeyCode;
 import lime.ui.Window;
 
 import openfl.Lib;
@@ -253,6 +254,12 @@ class Main extends Sprite
         // fixes the crash notif after you close the window on mac idk why
         #if mac
         Application.current.onExit.add((code) -> Sys.exit(code), false, -1);
+
+        window.onKeyDown.add((key, modifier) ->
+        {
+            if (key == KeyCode.Q && modifier.metaKey)
+                window.close();
+        });
         #end
 
         FlxG.autoPause = true;
