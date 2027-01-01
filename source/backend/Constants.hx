@@ -8,6 +8,11 @@ import hxp.Version;
 class Constants
 {
     /**
+     * Whether or not developer mode is enabled for this engine.
+     */
+    public static final DEVELOPER_MODE:Bool = true;
+
+    /**
      * The title of the window.
      */
     public static final WINDOW_TITLE:String = "Friday Night Funkin'";
