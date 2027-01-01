@@ -1,6 +1,7 @@
 package mint.graphics;
 
 import animate.internal.AnimateDrawCommand;
+import animate.internal.RenderTexture;
 
 import flixel.FlxCamera;
 import flixel.FlxG;
@@ -15,6 +16,7 @@ import flixel.math.FlxMatrix;
 import flixel.math.FlxPoint;
 
 import flixel.util.FlxColor;
+import flixel.util.FlxDestroyUtil;
 
 import openfl.geom.ColorTransform;
 
@@ -268,6 +270,11 @@ class MintText extends MintSprite
     var fitted:Bool = false;
 
     /**
+     * The texture the text draws on when its fading.
+     */
+    var fadeTexture:RenderTexture;
+
+    /**
      * Sets up the position and field width.
      * @param x The X position of the text.
      * @param y The Y position of the text.
@@ -481,6 +488,55 @@ class MintText extends MintSprite
     }
 
     /**
+     * Draws the border and the letters on top of them.
+     * @param batch The batch the letters get added to.
+     */
+    function drawText(batch:FlxDrawQuadsItem):Void
+    {
+        if (borderSize > 0)
+        {
+            for(i in -1...2)
+            {
+                for (j in -1...2)
+                {
+                    if (i != 0 || j != 0)
+                        drawLetters(batch, _point.set(i * borderSize, j * borderSize), true);
+                }
+            }
+        }
+
+        drawLetters(batch, _point.set(), false);
+    }
+
+    /**
+     * Draws the text on a texture so its border and letters properly fade on lower alphas.
+     * @param padding The padding around the text.
+     */
+    function drawFadeTexture(padding:Int):Void
+    {
+        var width:Int = frameWidth + padding * 2;
+        var height:Int = frameHeight + padding * 2;
+
+        if (fadeTexture == null || fadeTexture.graphic.width < width || fadeTexture.graphic.height < height)
+        {
+            fadeTexture?.destroy();
+            fadeTexture = new RenderTexture(width, height);
+        }
+
+        _matrix.identity();
+        _matrix.translate(padding, padding);
+
+        var oldAlpha:Float = colorTransform.alphaMultiplier;
+        colorTransform.alphaMultiplier = 1;
+
+        fadeTexture.init(fadeTexture.graphic.width, fadeTexture.graphic.height);
+        fadeTexture.drawToCamera((camera, _) -> drawText(camera.startQuadBatch(font.parent, true, false, null, antialiasing)));
+        fadeTexture.render();
+
+        colorTransform.alphaMultiplier = oldAlpha;
+    }
+
+    /**
      * Updates the text and the callbacks of its letters.
      * @param elapsed The time since the last frame in seconds.
      */
@@ -508,29 +564,28 @@ class MintText extends MintSprite
         if (font == null || alpha == 0)
             return;
 
+        var isFading:Bool = borderSize > 0 && colorTransform.alphaMultiplier < 1;
+        var padding:Int = size + Math.ceil(borderSize);
+
+        if (isFading)
+            drawFadeTexture(padding);
+
         for (camera in getCamerasLegacy())
         {
             if (!camera.visible || !camera.exists)
                 continue;
 
-            var batch:FlxDrawQuadsItem = camera.startQuadBatch(font.parent, true, false, blend, antialiasing, shader, blendTarget);
-
             _matrix.identity();
+
+            if (isFading)
+                _matrix.translate(-padding, -padding);
+
             prepareDrawMatrix(_matrix, camera);
 
-            if (borderSize > 0)
-            {
-                for(i in -1...2)
-                {
-                    for (j in -1...2)
-                    {
-                        if (i != 0 || j != 0)
-                            drawLetters(batch, _point.set(i * borderSize, j * borderSize), true);
-                    }
-                }
-            }
-
-            drawLetters(batch, _point.set(), false);
+            if (isFading)
+                fadeTexture.draw(null, camera, _matrix, new ColorTransform(1, 1, 1, colorTransform.alphaMultiplier), blend, antialiasing, shader, blendTarget);
+            else
+                drawText(camera.startQuadBatch(font.parent, true, false, blend, antialiasing, shader, blendTarget));
         }
     }
 
@@ -564,6 +619,7 @@ class MintText extends MintSprite
         Cache.releaseFont(font);
         font = null;
 
+        fadeTexture = FlxDestroyUtil.destroy(fadeTexture);
         super.destroy();
     }
 }

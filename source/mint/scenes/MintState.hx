@@ -61,7 +61,7 @@ class MintState extends FlxState
         versionText.loadFont("vcr");
 
         versionText.text = 'v${Constants.ENGINE_VERSION} (API: v${Constants.API_VERSION}) ${GitMacro.getLatestCommit()}'.trim();
-        versionText.borderSize = 1;
+        versionText.borderSize = 1.5;
         versionText.alpha = 0.5;
 
         versionText.scrollFactor.set();
