@@ -63,6 +63,7 @@ class Tracing
         addLevel({name: "error", display: "ERROR", color: 0xFFFF5F5F});
 
         addLevel({name: "modding", display: "MODDING", color: 0xFFA690E2});
+        addLevel({name: "scripting", display: "SCRIPTING", color: 0xFF6BBF7B});
 
         var print:(Dynamic, ?PosInfos) -> Void = Log.trace;
 
