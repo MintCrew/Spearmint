@@ -40,6 +40,8 @@ typedef TraceLevel =
  * trace("this is info", "info");
  * trace("this is warning", "warning");
  * trace("this is error", "error);
+ * 
+ * trace("this is info without the class path", "info", false);
  */
 class Tracing
 {
@@ -75,11 +77,12 @@ class Tracing
             }
 
             var textColor:FlxColor = level.color.luminance > 0.5 ? FlxColor.BLACK : FlxColor.WHITE;
+            var finalStr:String = makeBox(level.display, level.color, textColor);
 
-            var name:String = makeBox(level.display, level.color, textColor);
-            var line:String = makeBox('${infos.fileName}:${infos.lineNumber}', 0xFFD2D2D2, FlxColor.BLACK);
+            if (infos.customParams == null || infos.customParams[1] != false)
+                finalStr += " " + makeBox('${infos.fileName}:${infos.lineNumber}', 0xFFD2D2D2, FlxColor.BLACK);
 
-            Sys.println('$name $line \x1b[97m$value\x1b[0m');
+            Sys.println('$finalStr \x1b[97m$value\x1b[0m');
         };
     }
 
