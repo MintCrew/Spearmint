@@ -70,6 +70,11 @@ class Main extends Sprite
     public static var initialState:Void->FlxState = PlayState.new;
 
     /**
+     * The amount of memory that was used after the last cleanup.
+     */
+    var usedMemory:Float = 0;
+
+    /**
      * Loads all configs and sets the renderer.
      */
     static function __init__():Void
@@ -187,6 +192,12 @@ class Main extends Sprite
                 Console.toggleConsole();
         });
 
+        FlxG.signals.postUpdate.add(() ->
+        {
+            if (Gc.memInfo64(Gc.MEM_INFO_USAGE) > usedMemory + 10 * Math.pow(1024, 2))
+                clearGC();
+        });
+
         var ratio:Array<Int> = [16, 9];
         var window:Window = Application.current.window;
         var screen:Rectangle = window.display.bounds;
@@ -283,7 +294,16 @@ class Main extends Sprite
             TextureBase.__bgfxBlankTexture = null;
         }
 
-        Gc.run(true);
+        clearGC();
         Memory.trim();
+    }
+
+    /**
+     * Runs the garbage collector.
+     */
+    function clearGC():Void
+    {
+        Gc.run(true);
+        usedMemory = Gc.memInfo64(Gc.MEM_INFO_USAGE);
     }
 }
