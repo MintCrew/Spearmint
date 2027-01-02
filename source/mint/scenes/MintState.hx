@@ -10,6 +10,8 @@ import backend.Constants;
 
 import backend.macros.GitMacro;
 
+import mint.Mint;
+
 import mint.graphics.MintText;
 
 /**
@@ -78,7 +80,7 @@ class MintState extends FlxState
         super.update(elapsed);
 
         if (FlxG.keys.justPressed.F5)
-            FlxG.resetState();
+            Mint.resetState();
     }
 
     /**

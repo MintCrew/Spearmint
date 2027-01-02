@@ -110,6 +110,8 @@ class Project extends HXProject
 
         haxelibs.push(new Haxelib("haxeui-core"));
         haxelibs.push(new Haxelib("haxeui-flixel"));
+
+        haxelibs.push(new Haxelib("hscript-insanity"));
         
         haxelibs.push(new Haxelib("hxvlc"));
         haxelibs.push(new Haxelib("hxp"));
@@ -121,6 +123,17 @@ class Project extends HXProject
     function pushFlags():Void 
     {
         haxeflags.push("-w -WDeprecated");
+        haxeflags.push("--dce no");
+
+        haxeflags.push("--macro include('flixel', true, ['flixel.system.macros.*'])");
+        haxeflags.push("--macro include('mint')");
+        
+        haxeflags.push("--macro include('lime.media.filters')");
+
+        haxeflags.push("--macro addGlobalMetadata('', '@:build(insanity.macro.ScriptableMacro.buildScriptable([\"animate.internal\", \"hxvlc\", \"lime\", \"openfl\"]))')");
+        haxeflags.push("--macro addGlobalMetadata('', '@:build(backend.macros.ScriptMacro.fixPositions())')");
+
+        haxeflags.push("--macro addGlobalMetadata('flixel.util.FlxColor', '@:build(insanity.macro.AbstractMacro.build())')");
     }
 
     /**

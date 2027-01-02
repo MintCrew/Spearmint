@@ -69,6 +69,9 @@ class Tracing
 
         Log.trace = function(value:Dynamic, ?infos:PosInfos):Void
         {
+            if (infos.className == "insanity.ConfigUtil")
+                throw Std.string(value).replace("WARNING: ", "");
+
             var level:TraceLevel = levels[infos.customParams == null ? "trace" : Std.string(infos.customParams[0])];
 
             if (level == null)

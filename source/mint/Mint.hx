@@ -4,6 +4,8 @@ import flixel.FlxG;
 
 import flixel.util.typeLimit.NextState;
 
+import backend.scripting.ModuleManager;
+
 import mint.scenes.MintSubState;
 
 /**
@@ -12,12 +14,22 @@ import mint.scenes.MintSubState;
 class Mint
 {
     /**
-     * Switches to a new state.
+     * Switches to a new state and reloads every module.
      * @param state The function that creates the state.
      */
     public static function switchState(state:NextState):Void
     {
+        ModuleManager.shouldReload = true;
         FlxG.switchState(state);
+    }
+
+    /**
+     * Resets the current state and reloads every module.
+     */
+    public static function resetState():Void
+    {
+        ModuleManager.shouldReload = true;
+        FlxG.resetState();
     }
 
     /**

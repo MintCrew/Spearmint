@@ -17,6 +17,8 @@ import flixel.util.FlxDestroyUtil;
 import haxe.CallStack;
 import haxe.Timer;
 
+import insanity.backend.Interp;
+
 import lime.app.Application;
 
 import lime.math.Rectangle;
@@ -42,6 +44,9 @@ import backend.modding.ModManager;
 
 import backend.native.Console;
 import backend.native.Memory;
+
+import backend.scripting.ModuleManager;
+import backend.scripting.ScriptManager;
 
 import backend.utils.WindowUtil;
 
@@ -97,6 +102,8 @@ class Main extends Sprite
         Tracing.init();
         UIFramework.init();
         ModManager.init();
+        ScriptManager.init();
+        ModuleManager.init();
 
         var switching:Bool = false;
 
@@ -110,7 +117,15 @@ class Main extends Sprite
             var message:String = Std.string(event.error);
             var stack:String = CallStack.toString(CallStack.exceptionStack(true)).trim();
 
-            trace('$message\n$stack', "error");
+            if (stack.contains("insanity.backend.Interp"))
+            {
+                @:privateAccess
+                {
+                    message = ScriptManager.printError(message, Interp.accessingInterp.posInfos());
+                }
+            }
+            else
+                trace('$message\n$stack', "error");
 
             for (sound in MintSound.sounds.copy())
                 sound.destroy();
