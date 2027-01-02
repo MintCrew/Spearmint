@@ -68,7 +68,7 @@ Traces come in **five levels** by default: `trace`, `info`, `warning`, `error` a
 | --- | --- |
 | `[ADD]` | New Features |
 | `[FIX]` | Bugfixes |
-| `[CHANGE]` | Changes to how something works |
+| `[CHANGE]` | Changes to how something works or where it's located |
 | `[IMPROVE]` | Making an already existing feature better |
 | `[REMOVE]` | Removed code or files |
 | `[OPTIMIZE]` | Performance or memory optimizations |
