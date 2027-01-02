@@ -81,7 +81,7 @@ class Tracing
             var finalStr:String = makeBox(level.display, level.color, textColor);
 
             if (infos.customParams == null || infos.customParams[1] != false)
-                finalStr += " " + makeBox('${infos.fileName}:${infos.lineNumber}', 0xFFD2D2D2, FlxColor.BLACK);
+                finalStr += makeBox('${infos.fileName}:${infos.lineNumber}', 0xFF606060, FlxColor.WHITE);
 
             Sys.println('$finalStr \x1b[97m$value\x1b[0m');
         };
